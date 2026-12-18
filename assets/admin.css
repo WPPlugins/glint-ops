@@ -1,0 +1,186 @@
+/* Glint WP 0.5. Only loaded on WooCommerce → Glint. */
+@font-face {
+    font-family: "Glint Ops Display";
+    src: url("fonts/Glindsor-Bold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Glint Ops Sans";
+    src: url("fonts/IBMPlexSans_400Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Glint Ops Sans";
+    src: url("fonts/IBMPlexSans_700Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Glint Ops Mono";
+    src: url("fonts/DMMono_400Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+.wrap.glint-ops {
+    --glint-ops-mist: #f1f1f0;
+    --glint-ops-ink: #212122;
+    --glint-ops-muted: #58585b;
+    --glint-ops-line: #d7d7d4;
+    --glint-ops-vermilion: #f43b12;
+    --glint-ops-action: #cc300d;
+    --glint-ops-space: clamp(16px, 3vw, 32px);
+    max-width: 920px;
+    margin-block: 24px;
+    padding: var(--glint-ops-space);
+    background: white;
+    color: var(--glint-ops-ink);
+    font: 16px/1.55 "Glint Ops Sans", sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.glint-ops .glint-ops-signature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--glint-ops-line);
+}
+
+.glint-ops :is(code, textarea.code, .glint-ops-signature span) {
+    font: 14px/1.5 "Glint Ops Mono", monospace;
+}
+
+.glint-ops code {
+    background: white;
+    color: var(--glint-ops-ink);
+}
+
+.wrap.glint-ops h1 {
+    margin-block: 24px 8px;
+    padding: 0;
+    font: 700 clamp(32px, 4vw, 40px)/1.12 "Glint Ops Display", Georgia, serif;
+    color: inherit;
+}
+
+.glint-ops section {
+    margin-block: 24px;
+    background: var(--glint-ops-mist);
+    padding: var(--glint-ops-space);
+}
+
+.glint-ops h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: inherit;
+    font: 700 21px/1.3 "Glint Ops Sans", sans-serif;
+}
+
+.glint-ops h2::before {
+    content: "";
+    flex: 0 0 16px;
+    height: 16px;
+    background: var(--glint-ops-vermilion);
+    mask: url("icons/link.svg") center / contain no-repeat;
+}
+
+.glint-ops .glint-ops-settings h2::before {
+    mask-image: url("icons/lock.svg");
+}
+
+.glint-ops p {
+    margin: 8px 0 0;
+    font: inherit;
+}
+
+.glint-ops :is(.form-table, .form-table th, .form-table td, label, select, .button) {
+    font-family: inherit;
+    font-size: 15px;
+    color: inherit;
+}
+
+.glint-ops .form-table td p.description,
+.glint-ops .glint-ops-signature span {
+    color: var(--glint-ops-muted);
+}
+
+.glint-ops :is(select, textarea) {
+    max-width: 100%;
+    border-radius: 4px;
+    border-color: var(--glint-ops-muted);
+}
+
+.glint-ops select {
+    min-height: 40px;
+}
+
+.glint-ops .glint-ops-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 20px;
+    gap: 12px;
+}
+
+.glint-ops a,
+.glint-ops summary {
+    cursor: pointer;
+    color: var(--glint-ops-action);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.glint-ops .button {
+    background: white;
+    color: var(--glint-ops-ink);
+    border-color: var(--glint-ops-muted);
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-weight: 700;
+    line-height: 1.45;
+    white-space: normal;
+    text-shadow: none;
+}
+
+.glint-ops .button-primary {
+    background: var(--glint-ops-action);
+    border-color: var(--glint-ops-action);
+    color: white;
+}
+
+.glint-ops .button:is(:hover, :focus) {
+    background: var(--glint-ops-ink);
+    border-color: var(--glint-ops-ink);
+    color: white;
+    box-shadow: none;
+}
+
+.glint-ops :is(a, .button, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--glint-ops-ink);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.glint-ops .glint-ops-result {
+    margin-top: 24px;
+    padding: 16px;
+    background: white;
+    border-inline-start: 4px solid var(--glint-ops-vermilion);
+}
+
+.glint-ops .glint-ops-result canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.glint-ops .glint-ops-result details {
+    margin-top: 16px;
+}
